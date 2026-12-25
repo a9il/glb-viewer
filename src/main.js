@@ -144,12 +144,13 @@ canvas.addEventListener('webglcontextrestored', () => {
 
 /* ---------- decoders, embedded in this file and unpacked on first use ---------- */
 
+const assetNode = (name) => document.querySelector(`script[data-asset="${name}"]`);
+const unpack = (node) => Uint8Array.from(atob(node.textContent.trim()), (c) => c.charCodeAt(0));
 const embedded = new Map();
 function embeddedURL(name) {
   if (!embedded.has(name)) {
-    const node = document.querySelector(`script[data-asset="${name}"]`);
-    const bytes = Uint8Array.from(atob(node.textContent.trim()), (c) => c.charCodeAt(0));
-    embedded.set(name, URL.createObjectURL(new Blob([bytes])));
+    const node = assetNode(name);
+    embedded.set(name, URL.createObjectURL(new Blob([unpack(node)])));
     node.remove();
   }
   return embedded.get(name);
@@ -585,6 +586,8 @@ function updateDrawCalls() {
 const pick = () => $('file').click();
 $('open').onclick = pick;
 $('open-first').onclick = pick;
+// The sample is part of this page, so it also works offline.
+$('open-sample').onclick = () => open(new File([unpack(assetNode('dinosaur.glb'))], 'dinosaur.glb'));
 $('file').onchange = (e) => { open(e.target.files[0]); e.target.value = ''; };
 for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
 $('wire').onclick = () => setWireframe($('wire').getAttribute('aria-pressed') !== 'true');

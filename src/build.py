@@ -39,9 +39,9 @@ def basis(t):
     'var rv=kind===1?new func(...a):kind===0?func.call(obj,...a):func.call(...a);if(!retType.isVoid)return emval_returnValue(retType,destructorsRef,rv)};')
     return t
 def asset(p):
-    b=open(L+p,'rb').read()
+    b=open(p if os.path.isabs(p) else L+p,'rb').read()
     return basis(b.decode()).encode() if p.endswith('basis_transcoder.js') else b
-a='\n'.join(f'<script type="application/octet-stream" data-asset="{os.path.basename(p)}">{base64.b64encode(asset(p)).decode()}</script>' for p in('draco/gltf/draco_wasm_wrapper.js','draco/gltf/draco_decoder.wasm','basis/basis_transcoder.js','basis/basis_transcoder.wasm'))
+a='\n'.join(f'<script type="application/octet-stream" data-asset="{os.path.basename(p)}">{base64.b64encode(asset(p)).decode()}</script>' for p in('draco/gltf/draco_wasm_wrapper.js','draco/gltf/draco_decoder.wasm','basis/basis_transcoder.js','basis/basis_transcoder.wasm',os.path.join(os.path.dirname(B),'samples','dinosaur.glb')))
 p=open(B+'/page.html').read()
 for k,v in(('%CSP%',csp),('%CSS%',css),('%ASSETS%',a),('%JS%',js)): p=p.replace(k,v,1)
 open(out,'w').write(p);print(out,len(p)//1024,'KB')
