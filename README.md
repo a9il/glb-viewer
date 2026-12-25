@@ -7,7 +7,11 @@
 
 ![GLB viewer playing an animated low-poly T. rex, with animation timeline and model details](docs/animated-glb-dinosaur.png)
 
+**[Open the live viewer](https://a9il.github.io/glb-viewer/)** and drop in a model, or try the [sample dinosaur](https://a9il.github.io/glb-viewer/samples/dinosaur.glb).
+
 ## Quick start
+
+To use it offline:
 
 1. [Download the project](https://github.com/a9il/glb-viewer/archive/refs/heads/main.zip) and unzip it.
 2. Open `glb-viewer.html` in your browser.
