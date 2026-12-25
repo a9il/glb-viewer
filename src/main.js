@@ -587,7 +587,7 @@ const pick = () => $('file').click();
 $('open').onclick = pick;
 $('open-first').onclick = pick;
 // The sample is part of this page, so it also works offline.
-$('open-sample').onclick = () => open(new File([unpack(assetNode('dinosaur.glb'))], 'dinosaur.glb'));
+$('sample').onclick = $('open-sample').onclick = () => open(new File([unpack(assetNode('dinosaur.glb'))], 'dinosaur.glb'));
 $('file').onchange = (e) => { open(e.target.files[0]); e.target.value = ''; };
 for (const b of document.querySelectorAll('[data-view]')) b.onclick = () => setView(b.dataset.view);
 $('wire').onclick = () => setWireframe($('wire').getAttribute('aria-pressed') !== 'true');
