@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="%CSP%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLB viewer</title>
+<meta name="description" content="Free offline GLB and glTF viewer with animation playback. One HTML file: open 3D models in your browser without uploading them.">
+<style>%CSS%</style>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="3D model. Drag to rotate, scroll to zoom, right-drag to pan."></canvas>
+<main id="empty">
+  <h1>Open a 3D model</h1>
+  <p>Drop a GLB file anywhere on this page. It stays on your computer.</p>
+  <button id="open-first" class="primary">Choose file</button>
+</main>
+<section id="info" hidden aria-label="Model details">
+  <details open>
+    <summary id="name"></summary>
+    <dl>
+      <dt>Size</dt><dd id="s-size"></dd>
+      <dt>Triangles</dt><dd id="s-tris"></dd>
+      <dt>Parts</dt><dd id="s-parts"></dd>
+      <dt id="t-anim">Animation</dt><dd id="s-anim"></dd>
+      <dt>Draw calls</dt><dd id="s-calls"></dd>
+      <dt>Memory</dt><dd id="s-mem"></dd>
+      <dt>File</dt><dd id="s-file"></dd>
+      <dt>Loaded in</dt><dd id="s-load"></dd>
+    </dl>
+  </details>
+</section>
+<div id="dock">
+<div id="anim" role="toolbar" aria-label="Animation controls" hidden>
+  <button id="play" title="Play or pause (Space)">Play</button>
+  <select id="clip" aria-label="Animation" title="Previous or next animation ([ and ])"></select>
+  <input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="Animation time" title="Step one frame (, and .)">
+  <output id="time"></output>
+  <select id="speed" aria-label="Playback speed"><option value="0.1">0.1×</option><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+  <button id="loop" aria-pressed="true" title="Repeat (L)">Loop</button>
+</div>
+<div id="bar" role="toolbar" aria-label="Viewer controls" hidden>
+  <div><button id="open" title="Open file (O)">Open</button></div>
+  <div>
+    <button id="fit" data-view="iso" title="Fit whole model (F)">Fit</button>
+    <button id="v-front" data-view="front" title="Front view (1)">Front</button>
+    <button id="v-right" data-view="right" title="Right view (2)">Right</button>
+    <button id="v-top" data-view="top" title="Top view (3)">Top</button>
+  </div>
+  <div>
+    <button id="wire" aria-pressed="false" title="Wireframe (W)">Wireframe</button>
+    <button id="grid" aria-pressed="true" title="Grid (G)">Grid</button>
+    <button id="theme" title="Light or dark background (B)">Background</button>
+  </div>
+</div>
+</div>
+<p id="status" role="status" hidden></p>
+<div id="error" role="alert" hidden><p id="error-text"></p><button id="error-close">Close</button></div>
+<input id="file" type="file" accept=".glb,.gltf,model/gltf-binary" hidden>
+%ASSETS%
+<script>%JS%</script>
+</body>
+</html>
